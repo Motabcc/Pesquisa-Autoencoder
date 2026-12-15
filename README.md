@@ -69,3 +69,14 @@ o	otimizador.zero_grad(), loss.backward(), otimizador.step(): Executam o process
 •	modelo.eval() e torch.no_grad() são comandos para desativar cálculos de gradiente e camadas específicas de treino durante a inferência.
 •	Ele pega a primeira amostra dos dados (primeira_imagem_original) e a passa pelo modelo.
 •	Ao imprimir os 5 primeiros valores do vetor original e do vetor reconstruído, o código permite uma comparação visual. O objetivo é que os valores de "Original" e  o "Reconstruído" sejam muito próximo que indica que o modelo aprendeu com sucesso a comprimir e descomprimir os dados sem grande perda de informação.
+
+## Como rodar
+
+```bash
+python -m venv .venv
+source .venv/bin/activate      # no Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python autoencoder.py
+```
+
+O script gera um conjunto de dados sintético (1.000 amostras, 20 atributos), treina o autoencoder para comprimir cada amostra em 8 valores e reconstruí-la, e mostra o erro de reconstrução durante o treino.
